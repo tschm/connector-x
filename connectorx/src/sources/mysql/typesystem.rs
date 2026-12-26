@@ -207,7 +207,7 @@ impl<'a> From<(&'a ColumnType, &'a ColumnFlags, u16)> for MySQLTypeSystem {
 #[cfg(test)]
 mod tests {
     use super::MySQLTypeSystem;
-    use mysql_common::constants::{ColumnFlags, ColumnType};
+    use r2d2_mysql::mysql::consts::{ColumnFlags, ColumnType};
 
     fn map(ty: ColumnType, flags: ColumnFlags, charset: u16) -> MySQLTypeSystem {
         MySQLTypeSystem::from((&ty, &flags, charset))
